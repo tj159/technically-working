@@ -1,0 +1,76 @@
+/* Technically Working LLC — same identity as the invoices: white paper, navy ink, cool grey, hairlines,
+   EB Garamond for the firm voice, Jost for everything else. */
+:root { --paper:#ffffff; --ink:#17202e; --soft:#5d6370; --accent:#7d838c; --hair:#dcdfe3; --tint:#f6f7f9; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--paper); color:var(--ink); overflow-x:hidden; }
+body { font-family:"Jost","Helvetica Neue",Arial,sans-serif; font-weight:300; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+a { color:var(--ink); text-decoration-color:var(--accent); text-underline-offset:3px; }
+a:hover { color:var(--accent); }
+.serif { font-family:"EB Garamond",Georgia,serif; }
+.caps { font-size:11px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--accent); }
+.wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+/* Header */
+.top { border-bottom:1px solid var(--hair); }
+.top .wrap { display:flex; align-items:center; justify-content:space-between; height:72px; }
+.brand { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.mono { width:30px; height:30px; border:1px solid var(--accent); transform:rotate(45deg); display:flex; align-items:center; justify-content:center; flex:none; }
+.mono span { transform:rotate(-45deg); font-family:"EB Garamond",Georgia,serif; font-weight:600; font-size:13px; letter-spacing:.04em; }
+.brand b { font-family:"EB Garamond",Georgia,serif; font-weight:500; font-size:17px; letter-spacing:.26em; text-transform:uppercase; }
+nav a { margin-left:28px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; color:var(--soft); }
+nav a:hover { color:var(--ink); }
+
+/* Hero */
+.hero { text-align:center; padding:96px 0 84px; }
+.hero .mono.big { width:58px; height:58px; margin:0 auto 26px; }
+.hero .mono.big span { font-size:20px; }
+.firm { font-family:"EB Garamond",Georgia,serif; font-weight:500; font-size:clamp(28px,5vw,46px); letter-spacing:.3em; text-transform:uppercase; margin:0; }
+.firm-sub { font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--soft); margin-top:8px; }
+.rule { height:5px; border-top:1px solid var(--accent); border-bottom:1px solid var(--accent); width:120px; margin:34px auto; }
+.lede { font-family:"EB Garamond",Georgia,serif; font-size:clamp(21px,2.6vw,27px); line-height:1.45; max-width:720px; margin:0 auto; }
+
+/* Sections */
+section { padding:72px 0; border-top:1px solid var(--hair); }
+h2 { font-family:"EB Garamond",Georgia,serif; font-weight:400; font-size:clamp(28px,3.4vw,38px); letter-spacing:.02em; margin:10px 0 30px; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0; border-top:1px solid var(--hair); border-left:1px solid var(--hair); }
+.card { padding:34px 32px 30px; border-right:1px solid var(--hair); border-bottom:1px solid var(--hair); display:flex; flex-direction:column; }
+.card h3 { font-family:"EB Garamond",Georgia,serif; font-weight:500; font-size:27px; margin:8px 0 10px; }
+.card p { margin:0 0 18px; color:var(--soft); }
+.card .more { margin-top:auto; font-size:12px; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; }
+.card .more::after { content:" →"; }
+.facts { display:flex; gap:40px; flex-wrap:wrap; margin-top:30px; }
+.facts div { min-width:150px; }
+.facts .v { font-family:"EB Garamond",Georgia,serif; font-size:32px; font-variant-numeric:lining-nums; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.contact p { margin:4px 0; }
+
+/* Plain pages (legal, product) */
+.doc { max-width:760px; margin:0 auto; padding:56px 24px 40px; }
+.doc h1 { font-family:"EB Garamond",Georgia,serif; font-weight:400; font-size:clamp(30px,4vw,42px); margin:8px 0 18px; }
+.doc h2 { font-size:25px; margin:38px 0 10px; }
+.doc table { border-collapse:collapse; width:100%; font-size:15px; }
+.doc th, .doc td { border:1px solid var(--hair); padding:8px 10px; text-align:left; vertical-align:top; }
+.doc th { background:var(--tint); font-weight:500; }
+.doc .table { overflow-x:auto; }
+.note { background:var(--tint); border-left:2px solid var(--accent); padding:6px 18px; }
+
+/* Footer */
+footer { border-top:1px solid var(--hair); padding:36px 0 48px; color:var(--soft); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer a { color:var(--soft); margin-right:18px; }
+
+@media (max-width:720px) {
+  .grid, .two { grid-template-columns:1fr; }
+  nav a { margin-left:14px; letter-spacing:.12em; font-size:11px; }
+  nav a.opt { display:none; }
+  .brand b { font-size:13px; letter-spacing:.16em; }
+  .brand { gap:10px; }
+  .mono { width:24px; height:24px; }
+  .mono span { font-size:11px; }
+  .firm { letter-spacing:.16em; font-size:26px; }
+  .firm-sub { letter-spacing:.28em; }
+  .card { padding:26px 22px; }
+  .facts { gap:24px; }
+  .hero { padding:64px 0 56px; }
+  section { padding:52px 0; }
+}
