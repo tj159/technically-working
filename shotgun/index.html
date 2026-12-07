@@ -2,34 +2,279 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shotgun · Technically Working LLC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shotgun: live car gauges on CarPlay</title>
+<meta name="description" content="Shotgun puts live gauges, trouble codes and a self-filling logbook on CarPlay and your Lock Screen. All the gauges, none of the mess.">
+<meta property="og:title" content="Shotgun: know what your car knows">
+<meta property="og:description" content="Live gauges, plain-English trouble codes and a drive log on CarPlay and your Lock Screen.">
+<meta property="og:image" content="https://technically-working.com/shotgun/mark.png">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="shotgun.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="../"><span class="mono"><span>TW</span></span><b>Technically Working</b></a>
-  <nav><a href="../shotgun/">Shotgun</a><a href="../shotgun/terms.html">Terms</a><a href="../shotgun/privacy.html">Privacy</a></nav>
-</div></header>
-<main class="doc">
-<div class="caps">Software</div>
-<h1>Shotgun</h1>
-<p class="serif" style="font-size:22px;line-height:1.45">The gauges your car hides, on your CarPlay dashboard.</p>
-<p>Shotgun reads live data from your vehicle through a small Bluetooth LE OBD-II adapter and shows it as tiles on CarPlay and your Lock Screen: coolant, oil and transmission temperatures, voltage, gear, fuel, economy and more. Tiles turn orange or red at the limits you set. Shotgun also reads trouble codes and explains them in plain English.</p>
-<h2>What you need</h2>
-<ul><li>An iPhone with iOS 26 (CarPlay optional)</li><li>A Bluetooth LE OBD-II adapter</li><li>A car or truck from 1996 or later</li></ul>
-<h2>Availability</h2>
-<p>Shotgun is in development and coming to the App Store. It will offer a free trial, then a monthly plan or a one-time purchase.</p>
-<h2>Support</h2>
-<p>Questions or problems: <a href="mailto:tj@technically-working.com">tj@technically-working.com</a></p>
-<p class="note">For information only. Shotgun is not a safety system, and you should never use your phone while driving. Shotgun is not affiliated with any vehicle manufacturer.</p>
-<p><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+
+<div class="ticker" aria-label="Latest Shotgun news">
+  <span class="ticker-label">News</span>
+  <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
+  <a class="ticker-cta" href="#news">Get updates</a>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#top"><img src="mark.png" alt="" width="30" height="30"><span>Shotgun</span></a>
+  <nav>
+    <a href="#demo">Try it</a>
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#cars">Your car</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn small" data-beta href="#">Join the beta</a>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">For iPhone · CarPlay · Lock Screen</p>
+    <h1>Know what your car knows.</h1>
+    <p class="lede">Live gauges, trouble codes in plain English and a logbook that fills itself in. Right on the CarPlay screen you already have. All the gauges, none of the mess.</p>
+    <div class="cta-row">
+      <a class="btn" data-beta href="#">Join the beta</a>
+      <a class="btn ghost" href="#demo">Try the demo</a>
+    </div>
+    <p class="fine">Works with most cars from 1996 on and a ~$30 Bluetooth adapter. First 30 days free.</p>
+  </div>
+  <div class="hero-art">
+    <div class="carplay mini" aria-hidden="true">
+      <div class="map"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M-10 170 C 80 150, 120 90, 190 80 S 280 30, 320 20" class="road"/><path d="M-10 170 C 80 150, 120 90, 190 80 S 280 30, 320 20" class="lane"/></svg><span class="pin"></span></div>
+      <div class="tiles" data-tiles="hero"></div>
+    </div>
+    <div class="phone mini" aria-hidden="true">
+      <div class="lock-time">9:41</div>
+      <div class="live" data-tiles="lock"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div><b>No pod on the pillar.</b> No drilled dash.</div>
+  <div><b>No second screen.</b> No cable across the cab.</div>
+  <div><b>No app to keep open.</b> It's on CarPlay and the Lock Screen.</div>
+  <div><b>No reader in the glovebox.</b> Codes are on your phone.</div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="demo">
+  <p class="eyebrow">Try it</p>
+  <h2>Take it for a drive</h2>
+  <p class="sub">This is a simulated drive with realistic numbers. Pick who you are, then tap around the phone or switch to CarPlay.</p>
+
+  <div class="chips" role="tablist" id="presets">
+    <button class="chip on" data-preset="tow">Towing</button>
+    <button class="chip" data-preset="eco">Hypermiler</button>
+    <button class="chip" data-preset="volt">Electrical gremlins</button>
+    <button class="chip" data-preset="daily">Daily driver</button>
+  </div>
+
+  <div class="device-switch">
+    <button class="seg on" data-device="phone">iPhone</button>
+    <button class="seg" data-device="carplay">CarPlay</button>
+  </div>
+
+  <div class="stage">
+    <div class="phone big" id="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="appbar"><span id="appTitle">Dashboard</span><span class="dot ok" id="linkDot" title="Adapter connected"></span></div>
+
+        <div class="view on" data-view="dash">
+          <div class="grid9" data-tiles="phone"></div>
+          <p class="hint" id="presetHint"></p>
+        </div>
+
+        <div class="view" data-view="codes">
+          <div class="code-card">
+            <div class="code-row"><span class="code">P0455</span><span class="sev warn">Check soon</span></div>
+            <h4>Large leak in the fuel vapor system</h4>
+            <p>Most often a loose or worn gas cap. Tighten it until it clicks, drive a day or two, and the light usually goes off by itself.</p>
+            <button class="pill" id="clearBtn">Clear code</button>
+            <p class="small" id="clearNote">Clear it after you've fixed the cause. Clearing doesn't fix anything by itself.</p>
+          </div>
+          <div class="code-card muted">
+            <div class="code-row"><span class="code">Readiness</span><span class="sev ok">6 of 7 ready</span></div>
+            <p>Evaporative system monitor hasn't finished yet. That's normal right after a code was cleared.</p>
+          </div>
+        </div>
+
+        <div class="view" data-view="drives">
+          <div class="drive">
+            <div class="drive-top"><b>This morning</b><span class="score">82</span></div>
+            <div class="drive-grid"><span>18.4 mi</span><span>0.9 gal</span><span>$3.12</span><span>20.4 mpg</span></div>
+            <button class="pill tag" data-tag>Mark as business</button>
+          </div>
+          <div class="drive">
+            <div class="drive-top"><b>Yesterday</b><span class="score mid">71</span></div>
+            <div class="drive-grid"><span>42.0 mi</span><span>2.6 gal</span><span>$8.95</span><span>16.2 mpg</span></div>
+            <button class="pill tag on" data-tag>Business</button>
+          </div>
+          <div class="service"><b>Oil change</b> due in 1,240 mi</div>
+        </div>
+
+        <div class="view" data-view="lock">
+          <div class="lockscreen">
+            <div class="lock-time big">9:41</div>
+            <div class="lock-date">Monday, December 7</div>
+            <div class="live" data-tiles="lock2"></div>
+            <div class="notif"><b>Shotgun</b><span>Drive finished: 18.4 mi, $3.12, 20.4 mpg. Score 82.</span></div>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <button class="tab on" data-tab="dash">Dashboard</button>
+          <button class="tab" data-tab="codes">Codes</button>
+          <button class="tab" data-tab="drives">Drives</button>
+          <button class="tab" data-tab="lock">Lock Screen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="carplay big" id="carplay" hidden>
+      <div class="cp-side"><span></span><span></span><span></span></div>
+      <div class="map"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M-10 180 C 60 160, 110 110, 170 100 S 260 40, 320 30" class="road"/><path d="M-10 180 C 60 160, 110 110, 170 100 S 260 40, 320 30" class="lane"/></svg><span class="pin"></span><div class="eta">I-70 W · 12 min</div></div>
+      <div class="tiles" data-tiles="carplay"></div>
+    </div>
+  </div>
+  <p class="fine center">Demo with simulated data. The real app reads your car through a Bluetooth OBD-II adapter. Never use your phone while driving.</p>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <p class="eyebrow">Who it's for</p>
+  <h2>One app, a lot of different drivers</h2>
+  <div class="cards">
+    <article><h3>Towing and hauling</h3><p>Transmission, oil and coolant temps on CarPlay, with a warning before a long grade gets expensive. The factory needle says "normal"; Shotgun shows the number.</p></article>
+    <article><h3>Hypermilers</h3><p>Live mpg, fuel flow and an efficiency score after every drive. See what the commute actually cost, down to the cent.</p></article>
+    <article><h3>Clean-cab minimalists</h3><p>A hidden plug, nothing on the dash, nothing in the glovebox. When a light comes on, read what it means on the Lock Screen.</p></article>
+    <article><h3>Electrical gremlin hunters</h3><p>Put voltage and whatever else you suspect in one live view, get warned when it dips, and record the drive so you have proof for the shop.</p></article>
+    <article><h3>Business drivers</h3><p>Drives log themselves from the car. Tap "business" on the notification, export a CSV for your accountant at the end of the year.</p></article>
+    <article><h3>Road trippers</h3><p>A check engine light 200 miles from anywhere. Know what it means and how urgent it is before you panic.</p></article>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+  <p class="eyebrow">Features</p>
+  <h2>Everything it does</h2>
+  <div class="feat-grid">
+    <div><h3>Gauges</h3><ul>
+      <li>Up to 9 tiles on CarPlay, the Lock Screen and the Dynamic Island</li>
+      <li>Transmission, oil and coolant temperature, voltage, gear, boost, fuel, mpg and more</li>
+      <li>Your own warning limits; tiles turn orange and red</li>
+      <li>Presets for towing, daily driving and EVs, or build your own</li>
+      <li>Smoothing for mpg and fuel level, tire size correction</li>
+    </ul></div>
+    <div><h3>Codes</h3><ul>
+      <li>Stored, pending and permanent codes</li>
+      <li>Plain-English explanations for 9,000+ codes</li>
+      <li>Freeze frame and readiness monitors</li>
+      <li>Clear a code yourself after a fix, in the app or on the Lock Screen</li>
+      <li>Ask Siri what the check engine light means</li>
+    </ul></div>
+    <div><h3>Logbook <span class="pro">Pro</span></h3><ul>
+      <li>Every drive logged by itself: distance, fuel, cost, mpg, score</li>
+      <li>A summary after each drive, or once a day or week</li>
+      <li>Business mileage with totals and CSV export</li>
+      <li>Fill-ups, service history and reminders</li>
+      <li>Home and Lock Screen widget</li>
+    </ul></div>
+    <div><h3>More</h3><ul>
+      <li>Several cars, recognized by VIN, adapter or the car's Bluetooth <span class="pro">Pro</span></li>
+      <li>Live Data: every value your car reports</li>
+      <li>Record drives to CSV, custom PIDs</li>
+      <li>Diagnostics screen for the adapter and the phone</li>
+      <li>Turn off whatever you don't use</li>
+    </ul></div>
+  </div>
+  <p class="fine">Which values show depends on the car. Transmission temperature, for example, needs make-specific data.</p>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" class="compare">
+  <p class="eyebrow">Compare</p>
+  <h2>Why not a gauge monitor or a scan tool?</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th class="us">Shotgun</th><th>Dash gauge monitors<br><small>ScanGauge III, Edge Insight CTS3</small></th><th>Handheld code readers</th><th>Phone OBD apps<br><small>Car Scanner, OBD Fusion</small></th><th>CarPlay OBD apps<br><small>Pelican</small></th></tr></thead>
+    <tbody>
+      <tr><td>Shows on CarPlay</td><td class="us">✓</td><td>–</td><td>–</td><td>Mostly not</td><td>✓</td></tr>
+      <tr><td>Nothing extra mounted in the cab</td><td class="us">✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Glance without opening an app</td><td class="us">✓ Lock Screen &amp; CarPlay</td><td>✓ own screen</td><td>–</td><td>–</td><td>Varies</td></tr>
+      <tr><td>Codes in plain English</td><td class="us">✓</td><td>Basic</td><td>Varies</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Drive log, fuel cost, business miles</td><td class="us">✓ Pro</td><td>Trip data on the unit</td><td>–</td><td>Varies</td><td>Trip logging (paid)</td></tr>
+      <tr><td>Several cars in one</td><td class="us">✓ switches by itself</td><td>One car at a time</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Price</td><td class="us">~$30 adapter + $3.99/mo, or $49.99 once</td><td>$270–550</td><td>$20–100</td><td>Free to ~$10 + adapter</td><td>Free tier; paid plans</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Based on public product pages and retailer prices, December 2026. Each product has strengths we don't list here: dash monitors work in cars without CarPlay, and some diesel monitors read sensors that need extra hardware. ScanGauge, Edge, Car Scanner, OBD Fusion and Pelican are trademarks of their owners; Shotgun isn't affiliated with any of them.</p>
+</section>
+
+<!-- CARS -->
+<section id="cars" class="cars">
+  <p class="eyebrow">Your car</p>
+  <h2>Will it work with my car?</h2>
+  <p class="sub">Almost every car and light truck sold in the US since 1996 speaks OBD-II, so the basics always work. For many models Shotgun also has make-specific data, like transmission temperature.</p>
+  <div class="picker">
+    <label>Make<select id="make"><option value="">Choose a make</option></select></label>
+    <label>Model<select id="model" disabled><option value="">Choose a model</option></select></label>
+    <label>Year<select id="year"></select></label>
+  </div>
+  <div class="result" id="carResult" aria-live="polite"></div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <p class="eyebrow">Pricing</p>
+  <h2>Try everything free for 30 days</h2>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p class="price">$0</p><ul><li>Read and explain trouble codes</li><li>Clear codes after a fix</li><li>Demo mode</li></ul></div>
+    <div class="plan"><h3>Basic</h3><p class="price">$3.99<span>/month</span></p><ul><li>Up to 6 tiles on CarPlay and the Lock Screen</li><li>All values and custom PIDs</li><li>Full customization</li></ul></div>
+    <div class="plan hl"><h3>Pro</h3><p class="price">$7.99<span>/month</span></p><ul><li>Everything in Basic, up to 9 tiles</li><li>Drive log, fuel cost and business miles</li><li>Service logbook and widget</li><li>Several cars</li></ul></div>
+    <div class="plan"><h3>Lifetime</h3><p class="price">$49.99<span> once</span></p><ul><li>Pro, forever</li><li>No subscription</li></ul></div>
+  </div>
+  <p class="fine center">Plus a Bluetooth LE OBD-II adapter, about $30. We recommend the ones we test with in the app. Prices in USD; launch pricing may change.</p>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="news">
+  <p class="eyebrow">News</p>
+  <h2>What's new</h2>
+  <ul class="newslist" id="newslist"></ul>
+  <div class="signup">
+    <div><h3>Get the beta and the news</h3><p>One short form: your car, your email, and whether you want updates. A few emails a month at most, unsubscribe any time.</p></div>
+    <a class="btn" data-beta href="#">Sign up</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2>Questions</h2>
+  <details><summary>What do I need?</summary><p>An iPhone on iOS 26, a Bluetooth LE OBD-II adapter (about $30) and a car or truck from 1996 or later. CarPlay is optional: everything also shows on the Lock Screen.</p></details>
+  <details><summary>Is there an Android version?</summary><p>Not yet. Shotgun is built around CarPlay and Live Activities, which are iPhone features.</p></details>
+  <details><summary>Does it change anything in my car?</summary><p>No. It reads data. The only thing it sends to the car is the standard "clear codes" request, and only when you tap it.</p></details>
+  <details><summary>What data do you collect?</summary><p>None. There's no account and no analytics. Your drives and logbook stay on your phone. See the <a href="privacy.html">privacy policy</a>.</p></details>
+  <details><summary>Who makes it?</summary><p>TJ and Sophia, who travel full time. TJ built the first version for his own truck, a video of it went viral, and people asked for it. Shotgun is published by Technically Working LLC.</p></details>
+</section>
+
 </main>
-<footer><div class="wrap">
-  <div>© 2026 Technically Working LLC · 4602 CR 673, Bushnell, Florida 33513</div>
-  <div><a href="../">Home</a><a href="mailto:tj@technically-working.com">tj@technically-working.com</a></div>
-</div></footer>
+
+<footer class="foot">
+  <div><img src="mark.png" alt="" width="24" height="24"> <b>Shotgun</b> · Know what your car knows.</div>
+  <div class="links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:tj@technically-working.com">Contact</a><a href="../">Technically Working LLC</a></div>
+  <p class="fine">For information only. Shotgun is not a safety system. Don't use your phone while driving. Shotgun is not affiliated with any vehicle manufacturer. Vehicle signal data adapted from the OBDb, CC BY-SA 4.0.</p>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
